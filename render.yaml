@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: timebucks-bot
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOT_USERNAME
+        value: timebucks_money_bot
+      - key: ADMIN_ID
+        value: "8711866350"
+      - key: ADMIN_USERNAME
+        value: sakibvai_official
+      - key: CHANNEL_USERNAME
+        value: OfficialNetworkChennel
+      - key: GROUP_USERNAME
+        value: official_network_group
+      - key: CHANNEL_URL
+        value: https://t.me/OfficialNetworkChennel
+      - key: GROUP_URL
+        value: https://t.me/official_network_group
+      - key: CPALEAD_API_KEY
+        value: 14695462d9f5485bb83e6b55970bd447
+      - key: CPALEAD_REFERRAL_LINK
+        value: https://www.cpalead.com/register?ref=3355555
+      - key: MASTER_PASSWORD
+        sync: false
+      - key: POSTBACK_SECRET
+        sync: false
+      - key: REFERRAL_TASK_REWARD
+        value: "10"
+      - key: MIN_WITHDRAWAL
+        value: "100"
+      - key: CURRENCY
+        value: Points
